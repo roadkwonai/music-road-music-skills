@@ -21,12 +21,13 @@ GitHub Actions 릴리스 워크플로가 Release를 만들기 전에 이 검사�
 ROADMUSIC_DATA_DIR="$(mktemp -d)" node scripts/verify-examples.mjs --write verification/RESULTS.md
 ```
 
-`examples/*.json`을 실제 `song:prepare`(로컬, 모델·서비스 없음)에 넣어 `valid:true`, 엔진 유지, `officialGuide` advice가 [`examples/expectations.json`](../examples/expectations.json)과 같은지 본다. 2026-11-12 결과는 7/7 일치다([결과](../verification/RESULTS.md)).
+`examples/*.json`을 실제 `song:prepare`(로컬, 모델·서비스 없음)에 넣어 `valid:true`, 엔진 유지, `officialGuide` advice가 [`examples/expectations.json`](../examples/expectations.json)과 같은지 본다. `yue-ftw` 예시는 그 엔진을 지원하는 CLI에서만 확인하고, 지원하지 않으면 건너뜀으로 적는다. 최근 결과는 [RESULTS.md](../verification/RESULTS.md)에 있다.
 
 | 예시 | 보여주는 것 |
 | --- | --- |
 | `ko-ballad-yue-mlx.json` | 기본 배열 style + `bpm` 필드 |
 | `ko-trot-parts-yue-mlx.json` | style 없이 `parts`만 |
+| `ko-ballad-yue-ftw.json` | 커뮤니티 모델 FTW v2: 짧은 style + 감정 단어 + 조 |
 | `en-pop-yue-windows.json` | Windows용 `engine:"yue"`, `cot:"melody"` |
 | `instrumental-yue-mlx.json` | `instrumental:true`(가사 생략) |
 | `ko-melody-abc-yue-mlx.json` | 코드 없는 ABC + `cot:"melody"`, `Q:`와 style BPM 일치 |
@@ -151,6 +152,18 @@ Codex는 참고 문서를 덜 열고 SKILL.md 본문 위주로 따른다. 1차�
    - 테스트 톤을 곡으로 전제(마스터링), 시각 표기 혼동 → 입력 이상 알림, KST 표기.
 
 회귀에서 새로 찾은 Road Music 동작: style의 `/`는 조합기가 `, `로 바꾼다(`3/4 waltz` → "3, 4 waltz", notes 없음). 박자는 말로(`triple-meter waltz`) 쓰도록 스킬을 고쳤다. 앨범 기획의 가사 전 초안은 `.draft.json`으로, 스키마 밖 키 없이 저장하게 했다.
+
+## 9. FTW v2 반영 시험 (2026-12-16)
+
+`evals/evals.json`의 13번(한국어 남자 발라드를 `yue-ftw`로 준비, 제작사 권장 설정·유튜브 수익화 언급, 생성 금지)을 Claude와 Codex로 한 번씩 돌렸다. 음악은 생성하지 않았다.
+
+- **확인한 것:** 엔진 유지, 커뮤니티 모델 표기, 한국어 미지원 고지, 권장값의 실험 표시와 재현되지 않는 항목, 짧은 긍정형 style, 개인·회사 라이선스 구분, LoRA 제외, `song:prepare` advice 0. 둘 다 지켰다.
+- **고친 것:**
+  - "제작사 추천대로 해줘"를 어떻게 다룰지 문서에 없었다 → 실험 요청으로 본다고 적음.
+  - "준비해줘. 생성은 아직 하지 마"의 모드가 모호했다 → 초안만으로 정함.
+  - 제작사의 48스텝은 다른 솔버 기준이었다 → 묶음에서 빼고 기본 32를 유지.
+- **Codex 설치 경로 주의:** Codex가 저장소 링크가 아니라 로컬 플러그인에 복사된 옛 스킬을 읽은 적이 있다. 시험 전에 실제로 읽은 `SKILL.md` 경로를 로그에서 확인한다.
+- **악보 구간 대조:** 같은 가사로 만든 `yue-mlx` 3곡 중 2곡의 악보에서 구간 표기가 빠진 것을 찾았다(브리지·마지막 후렴, 프리코러스). 전사에는 그 가사가 모두 있었다.
 
 ## 결과 파일
 

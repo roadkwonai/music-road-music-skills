@@ -26,11 +26,15 @@ const expectations = JSON.parse(readFileSync(join(exDir, 'expectations.json'), '
 const files = readdirSync(exDir).filter(f => f.endsWith('.json') && f !== 'expectations.json').sort()
 const version = run(['cli:version'])
 const rows = []
+const skipped = []
 let failed = 0
+// yue-ftw는 이 엔진을 지원하는 CLI에서만 받는다. 미지원 CLI의 거부는 예시 오류가 아니다.
+const ftwSupported = run(['yue:capabilities', '--json', '{"engine":"yue-ftw"}']).ok === true
 
 for (const file of files) {
   const exp = expectations[file]
   const input = JSON.parse(readFileSync(join(exDir, file), 'utf8'))
+  if (input.engine === 'yue-ftw' && !ftwSupported) { skipped.push(file); continue }
   const res = run(['song:prepare', '--file', join(exDir, file)])
   const r = res.result || {}
   const guide = r.officialGuide || { checks: [] }
@@ -49,7 +53,7 @@ for (const file of files) {
     note: exp && exp.note, problems })
 }
 
-const caps = ['yue-mlx', 'yue'].map(engine => {
+const caps = ['yue-mlx', 'yue', 'yue-ftw'].map(engine => {
   const c = run(['yue:capabilities', '--json', JSON.stringify({ engine })])
   const e = c.ok && c.result.engines && c.result.engines[0]
   return `- ${engine}: ${e ? `platform=${e.platform}, platformMatches=${e.platformMatches}, defaults cfgScale=${e.defaults.cfgScale}, odeSteps=${e.defaults.odeSteps}` : `조회 실패 ${JSON.stringify(c.error)}`}`
@@ -61,7 +65,7 @@ const lines = [
   `- Road Music CLI: ${version.ok ? `${version.result.cliVersion} (app ${version.result.appVersion}, protocol ${version.result.protocolVersion})` : '버전 조회 실패'}`,
   '- 명령: `song:prepare --file examples/<파일>` (모델·서비스 없이 로컬 검증, 음악 생성 없음), `yue:capabilities`(읽기 전용)',
   '- 데이터 폴더: `ROADMUSIC_DATA_DIR`를 임시 폴더로 분리',
-  `- 결과: ${files.length - failed}/${files.length} 통과`, '',
+  `- 결과: ${rows.length - failed}/${rows.length} 통과${skipped.length ? `, 건너뜀 ${skipped.length}(이 CLI는 yue-ftw 미지원): ${skipped.join(', ')}` : ''}`, '',
   '| 예시 | 엔진 | valid | pass | advice | 해당 없음 | 판정 |', '| --- | --- | --- | --- | --- | --- | --- |',
   ...rows.map(x => `| ${x.file} | ${x.engine} | ${x.valid} | ${x.pass} | ${x.advice.length ? x.advice.join(', ') : 0} | ${x.na} | ${x.problems.length ? '실패: ' + x.problems.join('; ') : '기대와 일치'} |`),
   '', '## 예시별 메모', '',

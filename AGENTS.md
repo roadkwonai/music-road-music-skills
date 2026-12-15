@@ -1,6 +1,6 @@
 # music-road-music-skills 작업 지침
 
-한국어로 응답한다. 이 저장소는 Road Music(YuE2 `yue-mlx`/`yue`)용 음악 스킬 묶음이다. Codex·Claude Code 모두 같은 `skills/<이름>/SKILL.md`를 쓴다.
+한국어로 응답한다. 이 저장소는 Road Music(YuE2 `yue-mlx`/`yue`, 커뮤니티 확장 모델 `yue-ftw`)용 음악 스킬 묶음이다. Codex·Claude Code 모두 같은 `skills/<이름>/SKILL.md`를 쓴다.
 
 ## 스킬을 쓸 때
 

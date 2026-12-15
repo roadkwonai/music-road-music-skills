@@ -1,6 +1,6 @@
 ---
 name: yue-lyric-writer
-description: Road Music YuE2(yue-mlx/yue)용 가사를 쓰거나, 허용된 범위에서 개사·다듬기한다. 부를 말과 [Verse]/[Chorus] 등 구간 태그만 쓰고 발음·연출 주석을 넣지 않는 YuE2 가사 계약, 한국어 호흡·장면 설계, 절/후렴 대비를 적용한다. Writes or refines lyrics for YuE2 in Road Music (replaces lyric-writer and lyric-refiner).
+description: Road Music YuE2(yue-mlx/yue/yue-ftw)용 가사를 쓰거나, 허용된 범위에서 개사·다듬기한다. 부를 말과 [Verse]/[Chorus] 등 구간 태그만 쓰고 발음·연출 주석을 넣지 않는 YuE2 가사 계약, 한국어 호흡·장면 설계, 절/후렴 대비를 적용한다. Writes or refines lyrics for YuE2 in Road Music (replaces lyric-writer and lyric-refiner).
 ---
 
 # YuE2 작사가

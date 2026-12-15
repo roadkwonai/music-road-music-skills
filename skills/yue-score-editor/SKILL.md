@@ -1,6 +1,6 @@
 ---
 name: yue-score-editor
-description: Road Music YuE2(yue-mlx/yue)의 ABC 악보를 읽고·검사하고·수정본을 만들어 다시 생성하거나, 악보 기반 커버(SheetSage2 전사 또는 MIDI 가져오기→코드 제거→cot melody)와 재화성·선율 보존 편집을 준비한다. song:score, score:inspect, score:compare, score:strip-chords, score:transcribe, score:open/convert, song:render를 쓴다. Use for YuE2 score editing, reharmonization, melody-preserving edits or score-based covers (replaces Suno Song Editor, covers/personas and sheet-music-publisher).
+description: Road Music YuE2(yue-mlx/yue/yue-ftw)의 ABC 악보를 읽고·검사하고·수정본을 만들어 다시 생성하거나, 악보 기반 커버(SheetSage2 전사 또는 MIDI 가져오기→코드 제거→cot melody)와 재화성·선율 보존 편집을 준비한다. song:score, score:inspect, score:compare, score:strip-chords, score:transcribe, score:open/convert, song:render를 쓴다. Use for YuE2 score editing, reharmonization, melody-preserving edits or score-based covers (replaces Suno Song Editor, covers/personas and sheet-music-publisher).
 ---
 
 # YuE2 악보 편집·커버

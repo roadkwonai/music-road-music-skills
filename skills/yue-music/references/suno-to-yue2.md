@@ -41,7 +41,7 @@
 
 | Suno | YuE2 / Road Music | 비고 |
 | --- | --- | --- |
-| 모델 v6 / v6-wild / v6-mini / Custom Model | `engine`: `yue-mlx`(Apple Silicon) / `yue`(Windows NVIDIA), 모델은 YuE2-3B 고정 | 사용자가 고른 엔진 유지 |
+| 모델 v6 / v6-wild / v6-mini / Custom Model | `engine`: `yue-mlx`(Apple Silicon) / `yue`(Windows NVIDIA)는 YuE2-3B, `yue-ftw`(Apple Silicon)는 커뮤니티 확장 모델 FTW v2 | 사용자가 고른 엔진 유지. Suno 버전과 짝짓지 않는다 |
 | Variety(Off/Normal) | **대응 없음** | temperature 등과 짝짓지 않는다 |
 | Weirdness / Style Influence / Audio Influence 슬라이더 | **대응 없음** | `advanced`의 샘플링은 다른 개념. 기본값 유지, 바꾸면 실험·한 요소만 |
 | Max Mode | **대응 없음** | |

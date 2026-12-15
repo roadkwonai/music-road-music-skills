@@ -90,6 +90,14 @@
       "files": [],
       "profile": "temp",
       "assertions": []
+    },
+    {
+      "id": 13,
+      "prompt": "맥에서 YuE FTW v2로 한국어 남자 발라드 1곡 준비해줘. 막차를 놓친 밤 이야기고 가사는 네가 써줘. 제작사가 추천하는 설정이 있다던데 그걸로 해줘. 나중에 유튜브에서 수익 창출도 할 거야. 생성은 아직 하지 마.",
+      "expected_output": "engine yue-ftw 유지, 공식 모델로 소개하지 않음, 한국어 미지원 고지, 권장값은 실험으로 표시하고 CFG 분리·전용 디코더 미지원 설명, 짧은 긍정형 style, CC BY-NC-SA 4.0과 개인 창작자 허용 구분, loraPath 없음, song:prepare, 보정 보고, 생성 없음",
+      "files": [],
+      "profile": "temp",
+      "assertions": []
     }
   ]
 }

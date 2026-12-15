@@ -1,6 +1,6 @@
 ---
 name: yue-pre-generation-check
-description: Road Music YuE2(yue-mlx/yue) 생성 직전 관문. 엔진 확인, 제목·가사 언어 검수 완료, song:prepare의 officialGuide 기반 공식 가이드 보정과 보정 전후 보고, 요청 모드에 따른 승인 확인을 거친 뒤에만 song:generate → job:wait를 실행한다(전체 자동 위임·제공안 승인은 재승인 없이 진행). Use before any YuE2 generation, re-render or replay, or when asked "생성 준비", "ready to generate", "이대로 만들어줘" (replaces pre-generation-check).
+description: Road Music YuE2(yue-mlx/yue/yue-ftw) 생성 직전 관문. 엔진 확인, 제목·가사 언어 검수 완료, song:prepare의 officialGuide 기반 공식 가이드 보정과 보정 전후 보고, 요청 모드에 따른 승인 확인을 거친 뒤에만 song:generate → job:wait를 실행한다(전체 자동 위임·제공안 승인은 재승인 없이 진행). Use before any YuE2 generation, re-render or replay, or when asked "생성 준비", "ready to generate", "이대로 만들어줘" (replaces pre-generation-check).
 ---
 
 # YuE2 생성 전 관문
@@ -17,7 +17,7 @@ roadmusic() { node "${ROAD_MUSIC_HOME:-/Users/freelife/youtube/music/music-road}
 | # | 관문 | 통과 조건 | 실패 시 |
 | --- | --- | --- | --- |
 | G0 | 요청 모드 | [모드 표](../yue-music/references/common-rules.md#5-요청-모드와-승인)로 판정. 애매하면 기본 검토 | — |
-| G1 | 엔진 | 요청 JSON `engine`이 사용자가 고른 `yue-mlx`/`yue`. 생성 단계에서는 사용자 프로필의 `engines:list`에서 준비됨 | 다른 엔진으로 바꾸지 않음. 미설치면 보고하고 생성 단계에서 멈춤(설치는 요청 시에만) |
+| G1 | 엔진 | 요청 JSON `engine`이 사용자가 고른 `yue-mlx`/`yue`/`yue-ftw`. `yue-ftw`는 `yue:capabilities`가 받아야 하고 `runtime.loraPath`가 없어야 한다([FTW v2](../yue-music/references/yue-ftw.md)). 생성 단계에서는 사용자 프로필의 `engines:list`에서 준비됨 | 다른 엔진으로 바꾸지 않음. 미지원·미설치면 보고하고 생성 단계에서 멈춤(설치는 요청 시에만) |
 | G2 | 실행 계약 | `cli:schema`·`yue:capabilities`에 없는 필드·runtime 키를 쓰지 않음 | 필드 제거 |
 | G3 | 언어 검수 | 한국어 제목·가사가 있으면 `yue-lyric-reviewer` 판정이 `검토 완료` 또는 `원문 보존·제안만`. 한국어가 없는 항목·연주곡의 가사는 `해당 없음`으로 통과 | 보완 후 재검수 |
 | G4 | 가사 정리 | 정리본(`changes.lyrics.prepared`)에서 부르는 문장이 삭제·잘림·치환되지 않음. 연주곡은 골격 교체가 정상이므로 예외 | 바뀐 부분만 보고·재검토 |

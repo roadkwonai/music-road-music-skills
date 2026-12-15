@@ -10,7 +10,7 @@
 | Node.js(Road Music 권장 24 LTS) | CLI 실행 | `node --version` |
 | `npm ci --include=dev`를 마친 키트 | CLI가 Electron을 개발 의존성으로 쓴다 | Road Music `docs/cli-install.md` |
 | ffmpeg·ffprobe | 길이 확인·마스터링·내보내기 | `ffmpeg -version` |
-| YuE2 엔진 | 실제 생성(`yue-mlx`는 Apple Silicon, `yue`는 Windows NVIDIA) | Road Music `docs/yue-mlx.md`. 이 묶음은 엔진을 설치하지 않는다 |
+| YuE2 엔진 | 실제 생성(`yue-mlx`는 Apple Silicon, `yue`는 Windows NVIDIA, `yue-ftw`는 Apple Silicon용 커뮤니티 모델 FTW v2) | Road Music `docs/yue-mlx.md`. 이 묶음은 엔진을 설치하지 않는다 |
 | Claude Code 또는 Codex | 스킬을 읽고 실행하는 에이전트 | — |
 
 엔진이 없어도 가사·style 작성, 검수, `song:prepare` 점검까지는 할 수 있다. 생성만 엔진이 필요하다.

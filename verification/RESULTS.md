@@ -1,15 +1,16 @@
 # 예시 요청 검증 결과
 
-- 실행 시각: 2026-11-11T19:11:40.260Z
-- Road Music CLI: 0.1.0 (app 0.1.0, protocol 2)
+- 실행 시각: 2026-12-15T16:26:06.603Z
+- Road Music CLI: 0.1.1 (app 0.1.1, protocol 2)
 - 명령: `song:prepare --file examples/<파일>` (모델·서비스 없이 로컬 검증, 음악 생성 없음), `yue:capabilities`(읽기 전용)
 - 데이터 폴더: `ROADMUSIC_DATA_DIR`를 임시 폴더로 분리
-- 결과: 7/7 통과
+- 결과: 8/8 통과
 
 | 예시 | 엔진 | valid | pass | advice | 해당 없음 | 판정 |
 | --- | --- | --- | --- | --- | --- | --- |
 | en-pop-yue-windows.json | yue | true | 8 | 0 | 2 | 기대와 일치 |
 | instrumental-yue-mlx.json | yue-mlx | true | 4 | 0 | 6 | 기대와 일치 |
+| ko-ballad-yue-ftw.json | yue-ftw | true | 8 | 0 | 2 | 기대와 일치 |
 | ko-ballad-yue-mlx.json | yue-mlx | true | 8 | 0 | 2 | 기대와 일치 |
 | ko-melody-abc-yue-mlx.json | yue-mlx | true | 10 | 0 | 0 | 기대와 일치 |
 | ko-trot-parts-yue-mlx.json | yue-mlx | true | 8 | 0 | 2 | 기대와 일치 |
@@ -29,6 +30,12 @@
 - instrumental:true라 언어·보컬·가사 점검은 not-applicable.
 - 최종 style(nativeRequest): `lo-fi hip hop, dusty and relaxed, Rhodes electric piano, upright bass, brushed drums, gentle swing, 76 BPM, instrumental only, no vocals, no singing, no humming, no choir, no chanting, no spoken word, no narration, no vocal samples, no ad-libs, no vocal chops, no backing vocals, melody carried by lead instrument`
 - 가사 정리 변경: true
+
+### ko-ballad-yue-ftw.json
+
+- 커뮤니티 모델 FTW v2용. 짧은 style, 감정 단어 2개, 조 표기. yue-ftw를 지원하지 않는 CLI에서는 건너뛴다.
+- 최종 style(nativeRequest): `Korean, emotional ballad, female vocal, piano, cello, strings, melancholic, hopeful, A minor, 72 BPM`
+- 가사 정리 변경: false
 
 ### ko-ballad-yue-mlx.json
 
@@ -70,5 +77,6 @@
 
 - yue-mlx: platform=Apple Silicon macOS, platformMatches=true, defaults cfgScale=1, odeSteps=32
 - yue: platform=Windows NVIDIA, platformMatches=false, defaults cfgScale=1, odeSteps=32
+- yue-ftw: platform=Apple Silicon macOS, platformMatches=true, defaults cfgScale=1, odeSteps=32
 
 이 검증은 입력 계약 점검이다. 실제 가창·길이·발음·음질은 생성 후 청취로만 확인할 수 있다.

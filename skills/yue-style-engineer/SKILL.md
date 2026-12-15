@@ -21,6 +21,8 @@ description: YuE2 공식 가이드(장르·악기·보컬·언어·템포)와 �
 6. **상충 지시 줄이기.** 또렷한 가사를 원하면 긴 잔향·두터운 더블링과 충돌하는지 본다. 장르 2개 이상을 섞을 때는 주 장르를 앞에 둔다.
 7. **기본값 유지.** `cot:"full"`, `advanced`·`runtime` 생략(=CFG 1, ODE 32, yue-mlx 8bit 등). 바꾸면 실험이라고 밝히고 한 요소만. `parts.strict`+`parts.strong`은 CFG를 1.5로 바꾸므로 실험이다.
 
+8. **`yue-ftw`:** 같은 원칙에 짧은 style·흔한 단어·감정 단어·조 표기와 실험용 샘플링 묶음이 더해진다. [FTW v2](../yue-music/references/yue-ftw.md#style-작성-제작사-권장)를 읽는다.
+
 ## 입력 구성
 
 | 의도 | 쓰는 곳 | 메모 |
@@ -71,6 +73,7 @@ description: YuE2 공식 가이드(장르·악기·보컬·언어·템포)와 �
 | 보컬이 묻힘 | `parts.mix`, 잔향·두꺼운 편성 태그 | `lead vocal forward`, 반주 단순화. 보장 아님 |
 | 곡이 일찍 끝남 / 길다 | `result.json` `truncated`, 가사 분량 | 길이는 가사·EOS가 결정. 잘림이면 원인 조사(`yue-result-review`) |
 | 리듬·박자가 이상함 | 악보(ABC)부터 | 샘플링을 바꾸기 전에 악보 확인(공식 main generation) |
+| 가사에 쓴 구간(특히 `[Bridge]`)이 사라짐 | 악보의 구간 표기(`yue-result-review` 1절) | 중요한 곡은 승인받고 `mode:"plan"`으로 악보부터 확인 |
 | 원치 않는 악기 | 부정어 사용 여부 | 원하는 편성만 긍정형으로. 배제 보장 없음 |
 | 발음 문제 | 가사 표기 | 철자 변형·주석 금지. `yue-result-review`의 미세 발음 판단 |
 

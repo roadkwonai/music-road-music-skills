@@ -68,7 +68,8 @@ test('예시 요청에 YuE2에 없는 필드가 없고 기대값이 짝을 이�
     const text = read(`examples/${file}`)
     assert.ok(!forbidden.test(text), `${file}: 금지 필드`)
     const body = JSON.parse(text)
-    assert.ok(['yue', 'yue-mlx'].includes(body.engine), `${file}: engine 명시`)
+    assert.ok(['yue', 'yue-mlx', 'yue-ftw'].includes(body.engine), `${file}: engine 명시`)
+    if (body.engine === 'yue-ftw') assert.ok(!(body.runtime && body.runtime.loraPath), `${file}: YuE2-3B용 LoRA는 yue-ftw에서 엉뚱한 층에 적용된다`)
   }
 })
 

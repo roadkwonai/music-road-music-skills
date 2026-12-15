@@ -24,11 +24,11 @@ roadmusic() { node "${ROAD_MUSIC_HOME:-/Users/freelife/youtube/music/music-road}
 | 2 | Node.js | `node --version` | 실행됨(Road Music 문서 기준 Node.js 24 LTS 권장) |
 | 3 | CLI 버전·업데이트 알림 | `roadmusic cli:version`, `roadmusic cli:update:check` | 새 버전은 알리기만 함. 0.1.1보다 낮으면 `song:prepare`의 `officialGuide` 공식 점검이 없다고 함께 알림 |
 | 4 | 스킬 묶음 업데이트 | `node "<yue-skills-update 폴더>/scripts/check-update.mjs"` | `status`에 따라 알림(`yue-skills-update`) |
-| 5 | YuE 지원 범위 | `roadmusic yue:capabilities --json '{"engine":"yue-mlx"}'` | `platformMatches`, 설치 파일 감지, 기본값(CFG·ODE·runtime). 파일 감지는 실행 준비 확인이 아님 |
+| 5 | YuE 지원 범위 | `roadmusic yue:capabilities --json '{"engine":"yue-mlx"}'`(FTW v2를 쓸 때는 `"yue-ftw"`도) | `platformMatches`, 설치 파일 감지, 기본값(CFG·ODE·runtime). 파일 감지는 실행 준비 확인이 아님. `yue-ftw`가 `INVALID_ARGUMENT`면 이 CLI는 아직 FTW v2를 지원하지 않음 |
 | 6 | 입력 계약 | `roadmusic cli:schema` | `song:prepare`·`song:generate`에 `engine`·`cot`·`abc`·`parts` 필드 존재 |
 | 7 | 서비스 | `roadmusic service:status` | 떠 있는지만 확인 |
 | 8 | 필수 도구 | `roadmusic setup:check` | ffmpeg·ffprobe 등 결과 |
-| 9 | 엔진 준비 | `roadmusic engines:list`, `roadmusic app:state` | 사용할 엔진(`yue-mlx`/`yue`)의 설치 여부, 현재 프로젝트 |
+| 9 | 엔진 준비 | `roadmusic engines:list`, `roadmusic app:state` | 사용할 엔진(`yue-mlx`/`yue`/`yue-ftw`)의 설치 여부, 현재 프로젝트 |
 
 - **서비스 시작 판단:** 사용자가 환경 점검이나 "지금 만들 수 있어?"를 직접 물었다면 읽기용 서비스 시작(8~9)은 그 요청 범위로 본다. 세션 시작 때 스스로 하는 자동 점검이라면 1~7만 하고, 8~9는 "미실행(서비스 시작 필요)"으로 적는다.
 - 서비스 연결이 막히면(샌드박스·권한 오류 등) 8~9를 `확인 불가(사유)`로 적고, 5의 파일 감지만으로 "바로 생성 가능"이라고 단정하지 않는다.

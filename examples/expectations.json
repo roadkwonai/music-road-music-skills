@@ -32,5 +32,9 @@
   "suno-style-after.json": {
     "advice": [],
     "note": "before를 대응표대로 변환한 결과."
+  },
+  "ko-ballad-yue-ftw.json": {
+    "advice": [],
+    "note": "커뮤니티 모델 FTW v2용. 짧은 style, 감정 단어 2개, 조 표기. yue-ftw를 지원하지 않는 CLI에서는 건너뛴다."
   }
 }

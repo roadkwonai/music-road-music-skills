@@ -42,7 +42,7 @@ Windows PowerShell 예: `$env:ROAD_MUSIC_HOME="C:\path\to\music-road"; node "$en
 | --- | --- | --- |
 | `title` | 문자열 ≤200 | 사람이 읽는 곡명. 원생 요청에는 전달되지 않음 |
 | `requestPrompt` | 문자열 | 사용자 요청 원문. `song:generate`가 실제 곡 폴더를 정한 뒤 제작 기록에 자동 연결한다(별도 `production:request` 불필요) |
-| `engine` | `"yue-mlx"` / `"yue"` | CLI 기본값은 `ace`이므로 **반드시 지정** |
+| `engine` | `"yue-mlx"` / `"yue"` / `"yue-ftw"` | CLI 기본값은 `ace`이므로 **반드시 지정**. `yue-ftw`는 지원하는 CLI에서만 받으며(`yue:capabilities`로 확인) 필드는 `yue-mlx`와 같다([FTW v2](yue-ftw.md)) |
 | `style` | 문자열 ≤2000 | 언어, 장르, 보컬, 악기, 선율·프레이징, (BPM) |
 | `lyrics` | 문자열 ≤20000 | 부를 말 + 구간 태그. 연주곡이면 생략 |
 | `bpm` | 40~220 | 원생 bpm 필드가 아니라 style에 `NN BPM`으로 조합됨(style에 이미 있던 `NN BPM`은 이 값으로 바뀜). 위치는 style 끝이거나 악기 요약 앞이므로 `changes.style.prepared`로 확인 |
@@ -61,7 +61,7 @@ Windows PowerShell 예: `$env:ROAD_MUSIC_HOME="C:\path\to\music-road"; node "$en
 | `abc` | 문자열 | `cot:"off"`와 함께 쓸 수 없음 |
 | `mode` | `song` / `plan` | `plan`은 악보 모델 추론(실제 생성 작업). `cot:"off"`와 함께 쓸 수 없음 |
 | `advanced` | camelCase 16개(`temperature`, `topP`, …, `cfgScale`, `odeSteps`) | 생략 = 엔진 기본값. 원생 `cfg_scale` 등을 최상위에 넣지 않음 |
-| `runtime` | `yue:capabilities`가 표시한 키만 | 임의 변경 금지 |
+| `runtime` | `yue:capabilities`가 표시한 키만 | 임의 변경 금지. `yue-ftw`에 YuE2-3B용 `loraPath`를 넣지 않는다(오류 없이 엉뚱한 층에 적용됨) |
 | `count` | 1~8 | 같은 설정의 후보만 |
 
 `coverAudio`·`recording`·`soundEffect`는 ACE 경로이며 YuE 요청에 붙이지 않는다. 정의되지 않은 필드는 schema가 거부한다.

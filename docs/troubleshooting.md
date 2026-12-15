@@ -7,7 +7,8 @@
 | `no such file or directory: node /…/road-music.js` | zsh는 `RM="node …"; $RM cmd`처럼 변수에 넣은 명령을 단어로 나누지 않는다 | 셸 함수를 쓴다: `roadmusic() { node "${ROAD_MUSIC_HOME:-…}/cli/road-music.js" "$@"; }` |
 | `song:prepare`가 `ok:false`, `INVALID_ARGUMENT` | 입력 자체가 거부됨 | 메시지대로 고친다: YuE `targetSeconds` 20~360, `cot:"off"`에 `abc`·`mode:"plan"` 불가, `instruments`와 `instrumentation` 동시 사용 불가, 가사도 `instrumental`도 없음 |
 | `ok:true`인데 `valid:false` | 10단어 넘는 style 태그가 삭제됨 | 태그를 짧게 나누고 `changes.style.dropped` 확인 |
-| `engine`을 안 썼더니 ACE로 준비됨 | CLI 기본 엔진은 `ace` | 요청 JSON에 `"engine":"yue-mlx"` 또는 `"yue"`를 항상 쓴다 |
+| `engine`을 안 썼더니 ACE로 준비됨 | CLI 기본 엔진은 `ace` | 요청 JSON에 `"engine":"yue-mlx"`, `"yue"`, `"yue-ftw"` 중 하나를 항상 쓴다 |
+| `yue-ftw`가 `invalid value`로 거부됨 | 설치된 CLI가 FTW v2 엔진을 아직 지원하지 않음 | `cli:update:check`로 새 CLI를 확인한다. 그 전에는 `yue-mlx`를 쓸지 사용자가 정한다([FTW v2](../skills/yue-music/references/yue-ftw.md)) |
 | style에 `Korean`·`120 BPM`·`no vocals…`가 자동으로 붙음 | Road Music 조합기 동작(한글 가사면 Korean, `bpm` 필드면 BPM, 연주곡이면 무보컬 문구) | 정상. 보고만 하고 원문 변경으로 보지 않는다 |
 | `parts.strict`를 켰더니 style에 부정문이 길게 붙음 | strict는 "나열한 악기만" 목록을 붙인다 | 사용자가 편성 고정을 원할 때만 쓰고 보고서에 밝힌다. `strong`까지 켜면 CFG 1.5(실험) |
 | 연주곡인데 준 가사가 사라짐 | `instrumental:true`는 가사를 골격으로 바꾼다 | 연주곡은 `lyrics`를 생략하고 필요하면 `parts.structure` |

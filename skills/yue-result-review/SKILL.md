@@ -1,6 +1,6 @@
 ---
 name: yue-result-review
-description: Road Music YuE2(yue-mlx/yue) 생성 완료 후 결과를 검수하고 재제작 여부를 판단한다. result.json truncation·실제 길이·포맷 확인, 가사 반영의 무유도 전사와 직접 청취 구분, 악보 선택(score-choice), 효율 기준(retry-value)에 따른 재시도 추천을 적용한다. Reviews finished YuE2 songs and decides whether a retry is worthwhile.
+description: Road Music YuE2(yue-mlx/yue/yue-ftw) 생성 완료 후 결과를 검수하고 재제작 여부를 판단한다. result.json truncation·실제 길이·포맷 확인, 악보 구간과 가사 구간 대조, 가사 반영의 무유도 전사와 직접 청취 구분, 악보 선택(score-choice), 효율 기준(retry-value)에 따른 재시도 추천을 적용한다. Reviews finished YuE2 songs and decides whether a retry is worthwhile.
 ---
 
 # YuE2 결과 검수·재제작 판단
@@ -16,7 +16,10 @@ description: Road Music YuE2(yue-mlx/yue) 생성 완료 후 결과를 검수하�
    - **원본 파일로 검사:** `job:wait` 결과의 `audio`·`mp3`는 납품용 MP3를 가리킬 수 있다. 기술 검사·전사는 곡 `dir`의 가장 원본에 가까운 파일로 한다. `yue-mlx`는 무손실 `audio.flac`을 남기고, Windows `yue`는 `audio.wav`만 쓰며, 설정에 따라 MP3만 남기도 한다. `ffprobe`로 코덱을 확인해 적는다.
    - **결과 필드:** `song.seconds`(실제 길이), `song.truncated`, `song.timing`(abc·semantic·acoustic 단계별 시간), `song.source`(모델·VAE·런타임 리비전), `song.runtime`(정밀도)을 보고에 옮긴다.
    - **라우드니스·피크:** `ffmpeg -i audio.flac -af ebur128=peak=true -f null -`로 통합 LUFS·트루피크를 잰다. YuE2 원본은 트루피크가 0 dBFS를 넘을 수 있으므로(2026-11-12 실측 +0.2 dBFS) 업로드·배포 전에는 `yue-mastering`을 권한다. 원본은 고치지 않는다.
-5. 원본 FLAC·악보·artifact를 보존한다. MP3는 별도 납품 변환.
+5. **악보 구간 대조(가사가 있는 `full`·`melody` 곡):** `roadmusic score:inspect --json '{"file":"<곡 dir>/score.abc"}'`(로컬)의 `sectionGrid[].labels`를 가사의 구간 태그 순서와 나란히 적는다. planner는 가사에 있는 구간을 빼먹을 수 있다. FTW 제작사는 가사에 브리지가 있는 계획 227개 중 197개에서 브리지가 빠졌다고 보고했다.
+   - 표기가 없다고 가사가 안 불린 것은 아니다. 실측 예(2026-11-12): 악보에 브리지·마지막 후렴 표기가 없던 곡도 전사에는 그 가사가 순서대로 나왔다. 빠진 구간은 2절의 전사로 그 가사가 실제로 있는지 확인한다.
+   - 전사에서도 빠졌으면 "구간 누락"으로 보고하고 3절에서 잘못된 악보로 다룬다. 전사에 있으면 "표기만 없음"으로 적는다.
+6. 원본 FLAC·악보·artifact를 보존한다. MP3는 별도 납품 변환.
 
 ## 2. 가사 반영 (가사가 있는 곡)
 
@@ -28,6 +31,7 @@ description: Road Music YuE2(yue-mlx/yue) 생성 완료 후 결과를 검수하�
 - **로컬 Whisper 예(있을 때만):** `whisper-cli`와 ggml 모델(예: `~/.cache/whisper-models/ggml-large-v3-turbo.bin`)이 있으면 원본을 16kHz 모노로 바꿔 `whisper-cli -m <모델> -f asr-16k.wav -l ko -otxt -osrt -of asr-full`로 전곡을 전사한다(`--prompt`에 가사를 넣지 않는다). 엇갈린 구간은 SRT 시각을 보고 `ffmpeg -ss <시작> -t 30~35`로 잘라 같은 조건으로 다시 전사한다. 모델이 한 계열뿐이면 그렇게 적는다.
 - **알려진 전사 착시:** 연주·간주 구간의 같은 말 반복 루프(예: "듯한 듯한 듯한…"), 곡 끝의 "감사합니다"·"자막 by …" 같은 문장, 마지막 후렴의 과잉 반복은 Whisper의 흔한 환각이다. 가창 오류로 단정하지 말고 문맥 재검사로 판별한다.
 - 바뀐 구절은 새 음원에서 위치를 찾고, 앞뒤 문맥(약 30초를 출발점)으로 재전사한다. 짧은 클립의 엉뚱한 결과는 가창 실패로 단정하지 않는다. 유리한 결과만 골라 통과시키지 않는다.
+- **`yue-ftw`로 만든 한국어 곡:** 제작사 지원 언어에 한국어가 없으므로 전곡 전사를 생략하지 않는다. 도구가 없으면 `확인 불가`로 적고 발음 청취를 요청한다([FTW v2](../yue-music/references/yue-ftw.md)).
 - 판정을 나눈다: 입력·보존 / 악보 생성·재사용 / 파일 기술 검사 / 자동 전사상 확인 / 엇갈림·확인 필요 / 확인 불가·해당 없음 / 직접 청취(미실행이면 그렇게).
 - 한국어 내용의 자연스러움과 음원 전달 충실도는 별개 판정이다.
 

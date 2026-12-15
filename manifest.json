@@ -5,7 +5,7 @@
   "repository": "roadkwonai/music-road-music-skills",
   "releaseNotes": "release/2026-11-12-yue2-music-skills-0-1-0.md",
   "roadMusic": {
-    "cliVersion": "0.1.0",
+    "cliVersion": "0.1.1",
     "protocolVersion": 2
   },
   "upstream": {

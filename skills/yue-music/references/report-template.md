@@ -7,6 +7,7 @@ Road Music `docs/yue-prompt-guide.md#official-report`의 형식을 그대로 따
 ```text
 ## YuE2 공식 가이드 보정 보고
 - 참고 원문: 공식 yue2-v0.1.6 generation·generation-and-covers, main(1116bea, 2026-11-01) generation, (yue-mlx면) MLX usage, 엔진 yue-mlx
+- (yue-ftw면) 커뮤니티 확장 모델이며 공식 YuE2 모델이 아님. 한국어는 제작사 지원 언어 목록에 없음
 - 공식 점검(song:prepare officialGuide): pass N · advice N · 해당 없음 N
 
 | 항목 | 원래 입력 | 보정 후 | 공식 근거 | 적용 |
@@ -21,6 +22,7 @@ Road Music `docs/yue-prompt-guide.md#official-report`의 형식을 그대로 따
 
 작성 규칙:
 
+- `yue-ftw`의 제작사 권장은 "공식 근거" 열에 `FTW 제작사 권장(…)`으로 적어 YuE2 공식 근거와 구분한다.
 - 보정할 것이 없으면 표에 `보정 없음` 한 줄과 통과한 점검 ID를 적는다. 절 자체를 생략하지 않는다.
 - `적용` 열: AI 작성분은 `적용`, 사용자 원문은 `제안(승인 대기)` 또는 승인 후 `적용(승인)`, 의도적으로 남긴 advice는 `유지(이유)`.
 - `song:prepare`를 실행하지 못했으면 점검 줄을 `미실행(사유)`로 적고 정적 점검 결과만 쓴다.
