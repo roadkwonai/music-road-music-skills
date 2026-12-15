@@ -13,5 +13,5 @@
 
 - 스킬을 바꾸면 `node scripts/verify-examples.mjs`(Road Music CLI 필요)와 `node --test tests/*.test.cjs`를 실행한다.
 - 스킬을 추가·삭제하면 `manifest.json`, `README.md`의 스킬 표, `docs/skills.md`, `docs/upstream-coverage.md`를 함께 고친다.
-- 버전은 `VERSION`과 `manifest.json`을 같이 올리고 `release/YYYY-MM-DD-title.md` 노트를 하나 쓴다. 태그 `vX.Y.Z`를 push하면 `.github/workflows/release.yml`이 Release를 만든다. 기존 태그·Release는 덮어쓰지 않는다.
+- 버전은 `VERSION`, `manifest.json`, `skills/yue-skills-update/scripts/check-update.mjs`의 `BUNDLE_VERSION`을 같이 올리고 `release/YYYY-MM-DD-title.md` 노트를 하나 쓴다. 태그 `vX.Y.Z`를 push하면 `.github/workflows/release.yml`이 Release를 만든다. 기존 태그·Release는 덮어쓰지 않는다.
 - GitHub 인증은 상위 `.envrc`를 셸 추적을 끄고 `set -a; source …; set +a`로 적용한다. 원문·토큰을 출력하거나 커밋하지 않는다.

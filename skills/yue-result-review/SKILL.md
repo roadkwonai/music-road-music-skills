@@ -7,6 +7,8 @@ description: Road Music YuE2(yue-mlx/yue/yue-ftw) 생성 완료 후 결과를 �
 
 원본의 Regeneration Workflow·error-recovery를 대체한다(Suno의 "비결정적이니 다시 돌려보기"를 기본으로 삼지 않는다). [공통 규칙](../yue-music/references/common-rules.md)을 적용한다. 근거: Road Music `docs/yue-prompt-guide.md#verification`, `#lyrics-verification`, `#score-choice`, `docs/music-review.md#retry-value`, `#micro-pronunciation`, `#delivery`.
 
+파일만 받아 검수할 때처럼 `meta.json`·`job:wait` 결과가 없으면 잘림 여부·모델·정밀도는 `확인 불가(기록 없음)`로 적고, 파일로 알 수 있는 것(길이·디코딩·악보 구간·전사)으로 판단한다.
+
 ## 1. 기술 검사
 
 1. `job:wait` 결과와 `songs:list`/`song:detail`의 절대 경로로 실제 파일을 찾는다.
@@ -60,4 +62,4 @@ description: Road Music YuE2(yue-mlx/yue/yue-ftw) 생성 완료 후 결과를 �
 
 ## 4. 결과 보고
 
-[보고 형식](../yue-music/references/report-template.md#생성-후-결과-보고)의 표에 따라 실제 경로, 전달 가사, 최종 style, 요청 JSON, seed, 실효 옵션, 길이·truncation, 전사·청취 구분, 한국어 검수 결과, `## YuE2 공식 가이드 보정 보고`를 포함한다. 청취하지 않은 음색·발음·편곡 품질을 평가하지 않는다.
+[보고 형식](../yue-music/references/report-template.md#생성-후-결과-보고)의 표에 따라 실제 경로, 전달 가사, 최종 style, 요청 JSON, seed, 실효 옵션, 길이·truncation, 전사·청취 구분, 한국어 검수 결과를 포함한다. `## YuE2 공식 가이드 보정 보고`는 이번에 생성 요청을 만들었을 때만 붙이고, 이미 완성된 곡의 검수만 받았으면 생략한다. 청취하지 않은 음색·발음·편곡 품질을 평가하지 않는다.

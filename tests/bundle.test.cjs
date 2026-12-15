@@ -86,3 +86,39 @@ test('업데이트 확인 스크립트가 오프라인에서도 설치 버전을
     assert.equal(out.available, false)
   } finally { fs.rmSync(cache, { recursive: true, force: true }) }
 })
+
+test('복사본 설치도 버전을 알고 같은 번호의 다른 내용을 찾아낸다', () => {
+  const os = require('node:os')
+  const crypto = require('node:crypto')
+  const { spawnSync } = require('node:child_process')
+  const script = read('skills/yue-skills-update/scripts/check-update.mjs')
+  assert.equal(/BUNDLE_VERSION = '([^']+)'/.exec(script)[1], read('VERSION').trim(), 'BUNDLE_VERSION과 VERSION 불일치')
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'yue-copy-'))
+  try {
+    fs.cpSync(path.join(root, 'skills'), path.join(tmp, 'skills'), { recursive: true })
+    const blobs = {}
+    for (const file of fs.readdirSync(path.join(root, 'skills'), { recursive: true }).map(String)) {
+      const full = path.join(root, 'skills', file)
+      if (!fs.statSync(full).isFile() || file.endsWith('.DS_Store')) continue
+      const data = fs.readFileSync(full)
+      blobs[`skills/${file}`] = crypto.createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex')
+    }
+    const cache = path.join(tmp, 'cache', 'music-road-music-skills')
+    fs.mkdirSync(cache, { recursive: true })
+    const check = (latest, skillBlobs) => {
+      fs.writeFileSync(path.join(cache, 'update-check.json'), JSON.stringify({ checkedAt: Date.now(), remote: { latest, tag: `v${latest}`, skillBlobs } }))
+      const r = spawnSync('node', [path.join(tmp, 'skills/yue-skills-update/scripts/check-update.mjs')], { encoding: 'utf8', env: { ...process.env, XDG_CACHE_HOME: path.join(tmp, 'cache') } })
+      return JSON.parse(r.stdout)
+    }
+    const version = read('VERSION').trim()
+    const same = check(version, blobs)
+    assert.equal(same.installMode, 'copy')
+    assert.equal(same.status, 'up-to-date')
+    assert.equal(check('99.0.0', blobs).status, 'update-available')
+    fs.appendFileSync(path.join(tmp, 'skills/yue-music/SKILL.md'), '\n수정')
+    const changed = check(version, blobs)
+    assert.equal(changed.status, 'same-version-different-content')
+    assert.deepEqual(changed.changedSkills, ['yue-music'])
+    assert.equal(check(version, undefined).status, 'up-to-date', '이전 형식 캐시도 읽는다')
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }) }
+})

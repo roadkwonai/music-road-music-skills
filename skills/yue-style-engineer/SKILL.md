@@ -33,7 +33,7 @@ description: YuE2 공식 가이드(장르·악기·보컬·언어·템포)와 �
 | 전개·에너지 | `parts.dynamics` | `gradual build`, `chorus lift` |
 | 믹스 의도 | `parts.mix` | `lead vocal forward`. 믹서 값 아님 |
 | 템포 | `bpm`(40~220) 또는 `parts.bpm` | style에 `NN BPM` 추가(끝 또는 악기 요약 앞, 기존 BPM 문구는 대체). 정확한 템포 아님 |
-| 길이 | `targetSeconds` | 기록용. 가사 분량과 자연 EOS가 실제 길이를 정함 |
+| 길이 | `targetSeconds` | 기록용. 가사 분량과 자연 EOS가 실제 길이를 정함. **20초보다 짧은 곡**(인트로·징글)은 CLI가 그 값을 거부하므로 20을 적고, 원하는 길이는 `requestPrompt`와 보고에 남긴 뒤 완성본을 편집에서 자르도록 안내한다 |
 | 무보컬 | `instrumental:true`(+ 선택 `parts.structure`) | 가사는 생략한다. CLI가 가사를 `[Intro][instrumental]…` 골격으로 바꾸고 style에 `no vocals…` 목록을 붙인다. 청취 확인 필요 |
 | 편성 고정 | `parts.strict` | style에 `only the instruments listed above and nothing else, no drum kit, … no synthesizers` 목록을 붙인다. 사용자가 편성 고정을 원할 때만, 보고서에 밝힘 |
 | 연주곡 골격 | `parts.structure`: `pop`/`short`/`theme`/`loop` | style 태그가 아니라 연주곡 가사 골격 선택 |

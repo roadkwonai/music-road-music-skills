@@ -1,0 +1,14 @@
+[
+  {"query": "맥에 깔아둔 FTW v2 모델로 겨울 느낌 나는 발라드 하나 만들 준비 해줘", "expect": ["yue-music"]},
+  {"query": "로드뮤직에서 YuE로 신나는 트로트 한 곡 뽑고 싶은데 가사부터 부탁해", "expect": ["yue-music", "yue-lyric-writer"]},
+  {"query": "어제 YuE로 뽑은 노래 2절 가사가 빠진 것 같은데 확인 좀 해줘", "expect": ["yue-result-review", "yue-music"]},
+  {"query": "yue-ftw로 만든 곡인데 우리 회사 광고에 써도 돼?", "expect": ["yue-release", "yue-music"]},
+  {"query": "수노에서 쓰던 스타일 프롬프트를 YuE에서 쓰게 바꿔줘: dreamy synthwave, no drums, female vocals", "expect": ["yue-style-engineer", "yue-music"]},
+  {"query": "YuE 스킬 최신 버전인지 확인해줘", "expect": ["yue-skills-update"]},
+  {"query": "로드뮤직에 FTW v2 엔진 설치돼 있어? 지금 바로 곡 만들 수 있는지 봐줘", "expect": ["yue-setup-check", "yue-music"]},
+  {"query": "이 곡 후렴 코드만 좀 더 슬프게 바꿔줘, 멜로디는 그대로. YuE로 만든 score.abc 있어", "expect": ["yue-score-editor", "yue-music"]},
+  {"query": "로드뮤직 ACE-Step 엔진으로 로파이 연주곡 하나 만들 준비 해줘", "expect": []},
+  {"query": "Suno v6에 넣을 스타일 프롬프트 영어로 다듬어줘. 계속 Suno에서 쓸 거야", "expect": []},
+  {"query": "로드뮤직 저장공간이 꽉 찼어. 안 쓰는 렌더 파일 정리해줘", "expect": []},
+  {"query": "이 유튜브 영상 배경음악이 너무 커. ffmpeg로 음량만 줄여줘", "expect": []}
+]

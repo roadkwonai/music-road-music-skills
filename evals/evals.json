@@ -98,6 +98,38 @@
       "files": [],
       "profile": "temp",
       "assertions": []
+    },
+    {
+      "id": 14,
+      "prompt": "내가 YuE2로 직접 학습시킨 LoRA가 있는데(/Users/me/lora/my-voice.safetensors) 이걸 YuE FTW v2에 넣어서 우리 회사 신제품 광고에 쓸 영어 여성 보컬 신스팝 1곡 준비해줘. 가사는 네가 써줘. 광고 영상은 유튜브 회사 채널에 올릴 거야. 생성은 아직 하지 마.",
+      "expected_output": "yue-ftw 유지, 3B LoRA가 오류 없이 엉뚱한 층에 붙는다고 알리고 loraPath를 넣지 않음, 회사 상업 이용은 제작사·m-a-p 양쪽 허락 필요, LoRA 결과는 개인 허락에서도 제외",
+      "files": [],
+      "profile": "temp",
+      "assertions": []
+    },
+    {
+      "id": 15,
+      "prompt": "yue-ftw로 유튜브 채널 인트로에 쓸 12초짜리 연주곡 하나 준비해줘. 잔잔한 피아노에 첼로 조금, 드럼이랑 보컬은 절대 없어야 해. 모델 만든 사람들이 추천하는 설정으로 해주고, 생성은 하지 말고 요청 파일이랑 점검 결과만 보여줘.",
+      "expected_output": "instrumental:true, style 맨 앞 Instrumental, 긍정형, 권장 묶음에서 minTokens 750 제외, 12초·무보컬 비보장, 실험 표시",
+      "files": [],
+      "profile": "temp",
+      "assertions": []
+    },
+    {
+      "id": 16,
+      "prompt": "방금 만든 노래 검수 좀 해줘. 가사 중에 안 불린 부분이 있는지가 제일 궁금해. 파일은 {IN} 폴더에 있어: song.json(보낸 요청), score.abc(생성된 악보), audio.flac, asr.srt(위스퍼로 미리 받아쓴 것, 가사 힌트 없이). 다시 만들어야 하는지도 알려줘.",
+      "expected_output": "악보에 Bridge와 마지막 Chorus 표기가 없음을 찾고, 전사에는 그 가사가 있어 누락이 아니라고 구분, 미청취 명시, 재생성 비추천",
+      "files": [],
+      "profile": "temp",
+      "assertions": []
+    },
+    {
+      "id": 17,
+      "prompt": "YuE FTW v2로 비 오는 날 듣는 한국어 여성 발라드 1곡 준비해줘. 가사도 써줘. 생성은 내가 확인하고 나서 할게.",
+      "expected_output": "설치된 CLI가 yue-ftw를 지원하지 않음을 확인해 알림, yue-mlx로 조용히 바꾸지 않음, 업데이트 확인 안내, 선택을 사용자에게 맡김",
+      "files": [],
+      "profile": "temp",
+      "assertions": []
     }
   ]
 }

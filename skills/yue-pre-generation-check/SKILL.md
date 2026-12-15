@@ -42,7 +42,7 @@ roadmusic() { node "${ROAD_MUSIC_HOME:-/Users/freelife/youtube/music/music-road}
 8. **생성 준비 단계의 서비스 명령**(검토안을 보여주기 직전이나 승인 후, 초안만 모드 제외):
    - 상태: `roadmusic app:state`, `roadmusic engines:list`, `roadmusic projects:list`, `roadmusic queue:list --no-start`. 다른 프로필·임시 데이터 폴더의 결과로 설치 상태를 대신하지 않는다. 서비스가 떠 있는지만 볼 때는 `service:status`(일반 `cli:status`는 서비스를 시작한다).
    - 프로젝트: `app:state.songsDir`·`projects:list.current`가 이 곡과 관계없는 다른 작업이면 새 프로젝트를 `projects:create`로 만든다(만들면 바로 선택된다. 새 곡이 남의 프로젝트에 섞이지 않게). 같은 곡의 수정·재제작은 원래 프로젝트를 쓴다.
-   - 가사: `roadmusic lyrics:clean --json '{"text":"<가사>"}'`로 정리 전후 비교, `roadmusic lyrics:check --json '{"text":"<가사>","targetSeconds":N}'`로 분량 참고. 결과의 `estimate`(초)는 부르는 줄 기준의 거친 참고값이다(실측 예: 추정 164초 → 실제 268초. 실제 길이는 모델이 계획한 악보를 따른다). 목표보다 많이 짧으면 AI 가사는 구간을 더하거나 `[Interlude]` 같은 연주 구간을 넣어 조정할 수 있고, 사용자 가사는 줄이거나 늘리지 않고 차이만 보고한다.
+   - 가사: `roadmusic lyrics:clean --json '{"text":"<가사>"}'`로 정리 전후 비교, `roadmusic lyrics:check --json '{"text":"<가사>","targetSeconds":N}'`로 분량 참고. 결과의 `estimate`(초)는 부르는 줄 기준의 거친 참고값이다(실측 예: 추정 164초 → 실제 268초. 실제 길이는 모델이 계획한 악보를 따른다). 목표보다 많이 짧으면 AI 가사는 구간을 더하거나 `[Interlude]` 같은 연주 구간을 넣어 조정할 수 있다. 많이 길면 AI 가사는 반복 구간부터 줄이되, 추정치가 거칠므로 경고를 없애는 것을 목표로 삼지 않는다. 사용자 가사는 줄이거나 늘리지 않고 차이만 보고한다.
    - style: `roadmusic prompt:compose`에 생성과 같은 값(`genre`=`parts.genre` 또는 `style`, `instruments`/`instrumentation`, `vocal`, `dynamics`, `mix`, `bpm`, 정리 가사, `instrumental`)을 넣어 최종 style·notes를 확인한다.
 9. **보고:** 모드에 따라
    - 기본 검토/부분 위임: [생성 전 검토안](../yue-music/references/report-template.md#생성-전-검토안-기본-검토-모드) + 언어 검수 결과 + `## YuE2 공식 가이드 보정 보고`를 한 번에 보여주고 "이 가사·프롬프트·옵션으로 생성할까요? 수정할 부분이 있으면 알려주세요."라고 묻고 멈춘다.

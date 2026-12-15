@@ -61,7 +61,7 @@ Windows PowerShell 예: `$env:ROAD_MUSIC_HOME="C:\path\to\music-road"; node "$en
 | `abc` | 문자열 | `cot:"off"`와 함께 쓸 수 없음 |
 | `mode` | `song` / `plan` | `plan`은 악보 모델 추론(실제 생성 작업). `cot:"off"`와 함께 쓸 수 없음 |
 | `advanced` | camelCase 16개(`temperature`, `topP`, …, `cfgScale`, `odeSteps`) | 생략 = 엔진 기본값. 원생 `cfg_scale` 등을 최상위에 넣지 않음 |
-| `runtime` | `yue:capabilities`가 표시한 키만 | 임의 변경 금지. `yue-ftw`에 YuE2-3B용 `loraPath`를 넣지 않는다(오류 없이 엉뚱한 층에 적용됨) |
+| `runtime` | `yue:capabilities`가 표시한 키만 | 임의 변경 금지. `yue-ftw`에 YuE2-3B용 `loraPath`를 넣지 않는다(오류 없이 엉뚱한 층에 적용됨). `yue-mlx`에서 `loraPath`를 쓰려면 `precision:"bf16"`이 필요하다. 기본 8bit에서는 악보·음악 토큰 단계에 LoRA가 적용되지 않는데 오류도 나지 않는다(2026-12-16 설치된 MLX 코드 확인). 메모리를 더 쓴다 |
 | `count` | 1~8 | 같은 설정의 후보만 |
 
 `coverAudio`·`recording`·`soundEffect`는 ACE 경로이며 YuE 요청에 붙이지 않는다. 정의되지 않은 필드는 schema가 거부한다.
@@ -82,7 +82,7 @@ Windows PowerShell 예: `$env:ROAD_MUSIC_HOME="C:\path\to\music-road"; node "$en
 | `valid`, `errors` | `false`면 생성 불가 |
 | `notes` | 조합기가 바꾼 내용 |
 | `changes.style` | `original` → `prepared`(BPM·악기·Korean·no vocals 추가), `dropped`, `overridden` |
-| `changes.lyrics` | `original` → `prepared`, `changed` |
+| `changes.lyrics` | `original` → `prepared`, `changed`. 줄이 모두 같은데 `changed:true`면 끝 줄바꿈 차이일 수 있으니 줄 단위로 비교한다 |
 | `officialGuide` | `advice` 수, `checks[]`의 `id`·`status`(`pass`/`advice`/`not-applicable`)·`advice` 문구, `notice` |
 | `effective` | 실효 `advanced`(CFG·샘플링·ODE)와 `runtime`(yue-mlx: precision 8bit, memoryBudgetGiB 16 …) |
 | `nativeRequest` | 원생 YuE2로 가는 style·lyrics·cot·seed·cfg_scale·샘플링 |

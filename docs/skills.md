@@ -93,7 +93,7 @@
 ### `yue-skills-update` — 스킬 업데이트 확인
 
 - **언제:** yue-* 스킬을 처음 쓸 때 자동(세션당 한 번, 12시간 캐시), "스킬 업데이트", "최신 버전이야?".
-- **핵심:** `scripts/check-update.mjs`가 설치 `VERSION`·git 커밋과 GitHub 최신 Release·태그 커밋을 비교해 `status`(up-to-date / update-available / same-version-different-commit 등)를 낸다. 알림만 하고, 업데이트는 요청 시 git `pull --ff-only` 또는 Release ZIP 체크섬 확인 후 새 폴더 교체.
+- **핵심:** `scripts/check-update.mjs`가 설치 `VERSION`·git 커밋과 GitHub 최신 Release·태그 커밋을 비교해 `status`(up-to-date / update-available / same-version-different-commit 등)를 낸다. 폴더만 복사한 설치본은 파일 해시로 비교한다(`same-version-different-content`). 알림만 하고, 업데이트는 요청 시 git `pull --ff-only` 또는 Release ZIP 체크섬 확인 후 새 폴더 교체.
 - **원본:** 없음(Road Music `cli:update:check` 대응).
 
 ### `yue-setup-check` — 환경 점검·안내

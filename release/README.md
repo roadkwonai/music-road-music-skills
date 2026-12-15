@@ -12,7 +12,7 @@
 
 ## 새 릴리스 만드는 법
 
-1. 정식 릴리스 전에는 `0.1.0`을 유지한다. 재게시할 때는 기존 `v0.1.0` Release와 태그를 지운 뒤 같은 태그로 다시 push한다. 정식 릴리스부터는 `VERSION`과 `manifest.json`의 `version`을 한 단계 올린다.
+1. 정식 릴리스 전에는 `0.1.0`을 유지한다. 재게시할 때는 기존 `v0.1.0` Release와 태그를 지운 뒤 같은 태그로 다시 push한다. 정식 릴리스부터는 `VERSION`, `manifest.json`의 `version`, `check-update.mjs`의 `BUNDLE_VERSION`을 한 단계 올린다.
 2. `release/YYYY-MM-DD-title.md` 노트 하나의 frontmatter(`version`·`date`·`title`)를 현재 버전에 맞추고 `manifest.json`의 `releaseNotes`가 가리키게 한다.
 3. `node --test tests/*.test.cjs`, Road Music이 있으면 `node scripts/verify-examples.mjs --write verification/RESULTS.md`.
 4. 커밋 후 태그 `vX.Y.Z`를 push하면 `.github/workflows/release.yml`이 검사·ZIP·SHA256SUMS를 만들고 Latest Release로 게시한다.

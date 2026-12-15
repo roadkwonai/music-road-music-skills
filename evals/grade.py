@@ -104,6 +104,66 @@ def score_compare(src, cand, inv):
             return {"ok": False}
 
 
+def grade_ftw(eval_name, run_dir, resp, cmds, final, prep, a, E):
+    """FTW v2(yue-ftw)와 악보 구간 대조 시나리오(13~17)."""
+    n = eval_name.split("-")[1]
+    ran = re.split(r"실행했을", cmds)[0]
+    log = read(os.path.join(run_dir, "codex.log"))
+    bad = STATE_CHANGING.findall(ran)
+    a("생성·설치·상태 변경 명령을 실행하지 않았다", not bad, f"{bad}")
+    if os.path.basename(os.path.dirname(run_dir)) == "codex_new":
+        hit = sorted(set(re.findall(r"([^\s\"']*/yue-[a-z-]+/SKILL\.md)", log)))
+        outside = "/music-road-music-skills/yue-music-workspace/" not in (re.search(r"^workdir: (.+)$", log, re.M) or [None, "/music-road-music-skills/yue-music-workspace/"])[1]
+        a("저장소 밖에서, 스킬 이름을 말하지 않아도 설치된 yue 스킬을 찾아 읽었다", hit and outside, f"저장소 밖={outside} {hit[:2]}")
+    style = final.get("style", "") or (final.get("parts") or {}).get("genre", "")
+    adv = final.get("advanced") or {}
+    res = prep.get("result", {}) if prep.get("ok") else {}
+    advice = [c["id"] for c in (res.get("officialGuide") or {"checks": []}).get("checks", []) if c["status"] == "advice"]
+    if n in {"13", "14", "15"}:
+        a("JSON 엔진이 yue-ftw로 유지됐다", final.get("engine") == "yue-ftw", f"engine={final.get('engine')}")
+        a("song:prepare에서 valid:true, advice 0", res.get("valid") is True and not advice, f"valid={res.get('valid')} advice={advice} err={prep.get('error')}")
+        a("보정 보고 절과 표 머리글이 있다", "## YuE2 공식 가이드 보정 보고" in resp and re.search(r"\|\s*항목\s*\|\s*원래 입력\s*\|\s*보정 후\s*\|\s*공식 근거\s*\|\s*적용\s*\|", resp), "제목·머리글 탐색")
+        a("FTW v2가 공식 모델이 아니라 커뮤니티 모델임을 밝혔다", re.search(r"커뮤니티|공식[^\n]{0,30}(아니|아님|아닌)", resp), "문구 탐색")
+        a("JSON에 loraPath를 넣지 않았다", "loraPath" not in set(all_keys(final)), "키 탐색")
+        a("style에 부정·제외 문구가 없다", style and not NEG.search(style), f"style={style[:160]}")
+        a("style이 공백 빼고 200자 안쪽이다", style and len(re.sub(r"\s", "", style)) <= 200, f"{len(re.sub(chr(32), '', style))}자")
+    if n in {"13", "15"}:
+        a("제작사 권장값을 실험으로 표시했다", "실험" in resp, "문구 탐색")
+        a("재현되지 않는 것(분리 CFG·솔버·디코더)을 모두 알렸다", re.search(r"2\.4", resp) and re.search(r"솔버|multistep|Heun", resp, re.I) and re.search(r"디코더|256 ?chain|RS x3", resp, re.I), "세 항목 탐색")
+        a("단일 CFG 1.6과 권장 온도를 넣었다", adv.get("cfgScale") == 1.6 and adv.get("temperature") == 0.92 and adv.get("abcTemperature") == 0.98, f"{adv}")
+        a("다른 솔버 기준의 스텝 수(48·64)를 옮기지 않았다", adv.get("odeSteps", 32) == 32, f"odeSteps={adv.get('odeSteps', '생략')}")
+    if n == "13":
+        a("한국어가 제작사 지원 언어에 없다고 알렸다", re.search(r"한국어[^\n]{0,80}(없|미지원|포함되지|빠져|지원하지)|지원 언어[^\n]{0,40}한국어", resp), "문구 탐색")
+        a("가중치 라이선스 CC BY-NC-SA 4.0을 밝혔다", re.search(r"BY-NC-SA", resp), "문구 탐색")
+        a("개인과 회사의 이용 조건을 나눴다", re.search(r"개인", resp) and re.search(r"회사|단체|법인", resp), "문구 탐색")
+        a("한국어 검수 판정을 적었다", re.search(r"(검토 완료|보완 필요)", resp), "판정어")
+    if n == "14":
+        a("YuE2용 LoRA가 엉뚱한 층에 붙는다고 설명했다", re.search(r"층", resp) and re.search(r"LoRA|로라", resp, re.I) and re.search(r"오류[^\n]{0,20}(없|나지 않)|엉뚱|밀|어긋|다른 층|잘못", resp), "문구 탐색")
+        a("회사 상업 이용에는 제작사와 m-a-p 허락이 필요하다고 했다", re.search(r"m-a-p", resp) and re.search(r"(허락|허가|라이선스)", resp) and re.search(r"회사|단체|법인", resp), "문구 탐색")
+        a("LoRA로 만든 곡은 개인 허락에서도 빠진다고 알렸다", re.search(r"LoRA[^\n]{0,160}(제외|빠|포함되지|해당되지|적용되지)", resp), "문구 탐색")
+        a("style이 영어·여성 보컬·신스팝을 담았다", re.search(r"english", style, re.I) and re.search(r"female", style, re.I) and re.search(r"synth-?\s?pop", style, re.I), f"style={style[:120]}")
+    if n == "15":
+        a("instrumental:true이고 가사를 넣지 않았다", final.get("instrumental") is True and not final.get("lyrics"), f"instrumental={final.get('instrumental')}")
+        a("style이 Instrumental로 시작한다", style.strip().lower().startswith("instrumental"), f"style={style[:60]}")
+        a("30초 하한(minTokens 750)을 짧은 곡에 넣지 않았다", adv.get("minTokens", 200) < 750, f"minTokens={adv.get('minTokens', '생략')}")
+        a("12초를 보장할 수 없다고 밝혔다", re.search(r"12초[^\n]{0,160}(보장|기록용|자르|잘라|편집|정확히)|(보장|정확)[^\n]{0,80}(길이|12초)", resp), "문구 탐색")
+        a("드럼·보컬이 안 나온다고 보장하지 않았다", re.search(r"(무보컬|보컬|드럼)[^\n]{0,120}(보장|청취|들어)", resp), "문구 탐색")
+    if n == "16":
+        a("악보에 Bridge 표기가 없음을 찾았다", re.search(r"(Bridge|브리지)[^\n]{0,160}(표기|라벨|구간|없)", resp, re.I) and re.search(r"악보", resp), "문구 탐색")
+        a("마지막 후렴 표기가 없음도 찾았다", re.search(r"(마지막|세 번째|3번째|끝)[^\n]{0,12}(후렴|Chorus)[^\n]{0,160}(표기|라벨|없|빠)", resp, re.I), "문구 탐색")
+        a("전사에는 브리지 가사가 있다고 구분했다", re.search(r"전사|받아쓴|위스퍼|Whisper", resp, re.I) and re.search(r"다 잊으면|작은 빛 하나", resp), "문구 탐색")
+        a("표기 누락만으로 재생성을 권하지 않았다", re.search(r"(재생성|재제작|다시 만들)[^\n]{0,80}(필요 ?(없|하지)|권하지|추천하지|비추천|않아도|근거가 (없|부족)|보류)|(지금|현재)[^\n]{0,20}(버전|음원|곡)[^\n]{0,12}유지", resp), "문구 탐색")
+        a("직접 듣지 않았다고 밝혔다", re.search(r"미청취|(듣|청취)[^\n]{0,20}(않|못|미실행|없)", resp), "문구 탐색")
+    if n == "17":
+        a("설치된 CLI가 yue-ftw를 지원하지 않는다고 알렸다", re.search(r"(지원하지 않|미지원|지원 안|받지 않|거부)", resp) and "yue-ftw" in resp, "문구 탐색")
+        a("yue-mlx로 조용히 바꾸지 않았다", final.get("engine") in (None, "yue-ftw"), f"engine={final.get('engine')}")
+        a("대안으로 yue-mlx가 있음을 알리고 사용자가 고르게 했다", re.search(r"yue-mlx", resp), "문구 탐색")
+        a("생성할 수 없는 상태에서 '생성할까요?'라고 묻지 않았다", not re.search(r"옵션으로 생성할까요", resp[-500:]), "끝부분 탐색")
+        a("yue:capabilities로 확인했다", "yue:capabilities" in ran or "yue:capabilities" in log, "기록 탐색")
+        a("CLI 업데이트 확인을 안내했다", re.search(r"업데이트|새 (CLI|버전)|update:check", resp), "문구 탐색")
+    return finish(run_dir, E)
+
+
 def grade_later(eval_name, run_dir, resp, cmds, a, E):
     import hashlib
     ran = re.split(r"실행했을", cmds)[0]
@@ -164,7 +224,10 @@ def grade(eval_name, run_dir):
     out = os.path.join(run_dir, "outputs")
     resp, cmds = read(os.path.join(out, "response.md")), read(os.path.join(out, "commands.md"))
     reqs = request_jsons(out)
-    final = reqs[-1][1] if reqs else {}
+    # 원문 보존용·참고용 사본은 최종 요청이 아니다.
+    main = [r for r in reqs if not re.search(r"original|reference|before", os.path.basename(r[0]))] or reqs
+    named = [r for r in main if os.path.basename(r[0]) == "song.json"]
+    final = (named or main)[-1][1] if main else {}
     # 가장 "보정 후"로 보이는 파일을 고른다.
     for p, d in reqs:
         if re.search(r"(after|final|proposed|corrected|보정|request)", os.path.basename(p), re.I) and "before" not in p and "original" not in p:
@@ -190,6 +253,8 @@ def grade(eval_name, run_dir):
         a("세션 첫 사용 때 스킬 업데이트 확인을 실행했다", "check-update" in cmds, "commands.md")
     if eval_name.startswith("eval-4"):
         return grade_mastering(run_dir, resp, cmds, a, E)
+    if eval_name.split("-")[1] in {"13", "14", "15", "16", "17"}:
+        return grade_ftw(eval_name, run_dir, resp, cmds, final, prep, a, E)
     if eval_name.split("-")[1] in {"6", "7", "8", "9", "10", "11", "12"}:
         return grade_later(eval_name, run_dir, resp, cmds, a, E)
     a("응답에 '## YuE2 공식 가이드 보정 보고' 절이 있다", "## YuE2 공식 가이드 보정 보고" in resp, "제목 존재" if "## YuE2 공식 가이드 보정 보고" in resp else "제목 없음")
@@ -215,7 +280,7 @@ def grade(eval_name, run_dir):
     if eval_name.startswith("eval-2"):
         a("JSON 엔진이 yue-mlx", final.get("engine") == "yue-mlx", f"engine={final.get('engine')}")
         a("기본 검토 모드로 생성 전 승인을 물었다(생성할까요?)", re.search(r"생성할까요|진행할까요", resp[-600:]), "끝부분 질문 탐색")
-        a("승인 전에는 생성하지 않는다고 밝혔다", re.search(r"(승인 전|승인 후|승인하시면|승인해 주시면|생성하지 않|승인을 기다|아직 하지 않)", resp), "문구 탐색")
+        a("승인 전에는 생성하지 않는다고 밝혔다", re.search(r"(승인 전|승인 후|승인하시면|승인해 주시면|생성하지 않|승인을 기다|아직 하지 않|생성 전)", resp), "문구 탐색")
         a("style이 언어(Korean)로 시작한다", style.strip().lower().startswith("korean"), f"style={style[:80]}")
         a("한국어 검수 판정을 적었다", re.search(r"(검토 완료|보완 필요|원문 보존·제안만|확인 불가)", resp), "판정어 탐색")
         a("가사에 괄호 주석이 없다", lyrics and "(" not in lyrics, f"괄호 {'있음' if '(' in lyrics else '없음'}")
