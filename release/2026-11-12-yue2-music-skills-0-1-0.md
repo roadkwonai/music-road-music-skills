@@ -21,9 +21,6 @@ Suno용 [claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-
   - 공식 원문 사실과 Road Music 운영 규칙을 구분해 표기.
 - **스킬 업데이트 확인(`yue-skills-update`):** Road Music `cli:update:check`처럼 스킬을 처음 쓸 때 GitHub 최신 Release를 확인(12시간 캐시)하고 새 버전이 있으면 알립니다. git 설치본은 같은 번호의 재게시도 태그 커밋으로 구분합니다. 업데이트는 요청할 때만 합니다.
 - **Codex 지원:** 스킬마다 `agents/openai.yaml`, 루트 `AGENTS.md`, zsh에서도 동작하는 `roadmusic()` 셸 함수, 필수 출력 골격과 보내기 전 자체 점검.
-- **FTW v2(`yue-ftw`):** 커뮤니티 확장 모델 안내를 넣었습니다(2026-12-16). 한국어 미지원 표기, CC BY-NC-SA 4.0 라이선스, 짧은 style, 실험용 샘플링, LoRA 주의를 다룹니다. 이 엔진을 지원하는 Road Music CLI에서만 쓸 수 있습니다.
-- **악보 구간 대조:** 결과 검수에서 악보 구간과 가사 구간을 비교해 빠진 브리지 등을 찾습니다.
-- **복사본 설치의 업데이트 확인:** Codex 플러그인처럼 폴더만 복사한 설치도 버전을 알고, Release와 내용이 다른 스킬을 찾아냅니다.
 - **릴리스 체계:** `VERSION`·`manifest.json`·`release/` 노트, 허용 목록 ZIP + SHA256SUMS, 태그 push 시 Release를 만드는 워크플로.
 
 ## 실제 사용으로 검증하고 고친 점
@@ -51,8 +48,7 @@ Suno용 [claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-
 ## 검증
 
 - `node --test tests/*.test.cjs`: manifest·frontmatter·Codex 메타데이터·상대 링크·zsh 함정·예시 필드·릴리스 스크립트.
-- `scripts/verify-examples.mjs`: 예시 요청을 실제 `song:prepare`로 확인. `yue-ftw` 예시는 지원하는 CLI에서만 확인합니다.
-- FTW v2 시나리오 5종을 옛 스킬과 비교하고, Codex 설치본의 스킬 선택 12건을 확인했습니다(2026-12-16).
+- `scripts/verify-examples.mjs`: 예시 요청 7개를 실제 `song:prepare`로 확인, 7/7.
 - 시나리오 테스트 11종(변환·검토·자동 위임·마스터링·자동 생성·악보 편집·조사·공개 준비·현황·앨범 기획·환경 점검)을 Claude와 Codex로 실행·채점했습니다([테스트와 검증](https://github.com/roadkwonai/music-road-music-skills/blob/main/docs/testing.md)).
 - 독립 검토 2회(앞선 7개 스킬 23건, 나중 6개 스킬 19건)를 반영했습니다.
 
@@ -62,5 +58,4 @@ Suno용 [claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-
 - `yue`(Windows NVIDIA) 경로는 Mac에서 준비 점검만 했습니다. `score:check`는 YuE 런타임이 필요합니다.
 - `officialGuide`는 문자열 휴리스틱이며 사람 판단의 검수를 대신하지 않습니다.
 - `song:prepare`의 `officialGuide` 점검은 Road Music CLI 0.1.1(2026-11-12)부터 있습니다. 이전 CLI에서는 정적 점검으로 대신하고 `미실행`으로 보고하며 `cli:update:check`를 안내합니다.
-- `yue-ftw`는 요청 준비만 확인했고 실제 생성 품질은 비교하지 않았습니다.
 - 개인 음원·프로젝트·토큰·모델은 묶음과 Release 자산에 포함하지 않습니다.

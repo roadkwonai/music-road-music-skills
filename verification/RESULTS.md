@@ -1,7 +1,7 @@
 # 예시 요청 검증 결과
 
-- 실행 시각: 2026-12-15T16:53:50.858Z
-- Road Music CLI: 0.1.1 (app 0.1.1, protocol 2)
+- 실행 시각: 2026-12-15T17:08:14.765Z
+- Road Music CLI: 0.1.2 (app 0.1.2, protocol 2)
 - 명령: `song:prepare --file examples/<파일>` (모델·서비스 없이 로컬 검증, 음악 생성 없음), `yue:capabilities`(읽기 전용)
 - 데이터 폴더: `ROADMUSIC_DATA_DIR`를 임시 폴더로 분리
 - 결과: 8/8 통과

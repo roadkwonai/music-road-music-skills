@@ -4,15 +4,16 @@
 
 | 버전 | 날짜 | 노트 |
 | --- | --- | --- |
+| 0.1.1 | 2026-12-16 | [FTW v2 안내와 검수 보완](2026-12-16-yue-ftw-v2-0-1-1.md) |
 | 0.1.0 | 2026-11-12 | [YuE2 음악 스킬 묶음 0.1.0](2026-11-12-yue2-music-skills-0-1-0.md) |
 
-**버전 정책:** 실제 배포·정식 릴리스 전까지 버전은 `0.1.0`으로 유지하며, 그 사이의 수정은 같은 `0.1.0`을 다시 게시합니다(2026-11-12 사용자 결정). 이때 git 설치본은 `yue-skills-update`가 태그 커밋으로 새 게시를 구분하고, ZIP 설치본은 Release 날짜와 `SHA256SUMS.txt`로 확인합니다. 정식 릴리스부터는 새 버전·새 태그·새 노트만 사용합니다.
+**버전 정책:** 0.1.1부터 정식 릴리스입니다(2026-12-16 사용자 결정). 새 버전·새 태그·새 노트만 쓰고, 공개한 태그와 Release는 덮어쓰거나 다시 게시하지 않습니다.
 
-철회한 이전 노트(v0.1.1, v0.1.2)는 [보관 기록](../docs/release-history/)에서 볼 수 있습니다.
+2026-11-12에 철회한 옛 v0.1.1·v0.1.2 노트는 지금의 같은 번호와 다른 배포이며, [보관 기록](../docs/release-history/)에서 볼 수 있습니다.
 
 ## 새 릴리스 만드는 법
 
-1. 정식 릴리스 전에는 `0.1.0`을 유지한다. 재게시할 때는 기존 `v0.1.0` Release와 태그를 지운 뒤 같은 태그로 다시 push한다. 정식 릴리스부터는 `VERSION`, `manifest.json`의 `version`, `check-update.mjs`의 `BUNDLE_VERSION`을 한 단계 올린다.
-2. `release/YYYY-MM-DD-title.md` 노트 하나의 frontmatter(`version`·`date`·`title`)를 현재 버전에 맞추고 `manifest.json`의 `releaseNotes`가 가리키게 한다.
+1. `VERSION`, `manifest.json`의 `version`, `check-update.mjs`의 `BUNDLE_VERSION`을 한 단계 올린다.
+2. `release/YYYY-MM-DD-title.md` 노트를 새로 하나 쓰고 frontmatter(`version`·`date`·`title`)를 새 버전에 맞춘 뒤 `manifest.json`의 `releaseNotes`가 가리키게 한다.
 3. `node --test tests/*.test.cjs`, Road Music이 있으면 `node scripts/verify-examples.mjs --write verification/RESULTS.md`.
 4. 커밋 후 태그 `vX.Y.Z`를 push하면 `.github/workflows/release.yml`이 검사·ZIP·SHA256SUMS를 만들고 Latest Release로 게시한다.

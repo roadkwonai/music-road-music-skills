@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = 'roadkwonai/music-road-music-skills'
 // 스킬 폴더만 복사해 간 설치본(예: Codex 플러그인)에는 루트 VERSION이 없다. tests/bundle.test.cjs가 VERSION과 같은지 확인한다.
-const BUNDLE_VERSION = '0.1.0'
+const BUNDLE_VERSION = '0.1.1'
 const TTL_MS = 12 * 60 * 60 * 1000
 const args = new Set(process.argv.slice(2))
 // 심볼릭 링크로 설치돼도 실제 묶음 루트(skills/<이름>/scripts의 두 단계 위)를 찾는다.
